@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>HDD Bore Planner Pro</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" crossorigin="anonymous">
+    <style>
+/* ============================================
+   HDD Bore Planner Pro — Main Stylesheet
+   ============================================ */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #dbeafe;
+    --secondary: #0f172a;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --info: #06b6d4;
+    --bg: #f1f5f9;
+    --bg-white: #ffffff;
+    --bg-card: #ffffff;
+    --border: #e2e8f0;
+    --border-focus: #93c5fd;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --text-muted: #94a3b8;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    --radius: 10px;
+    --radius-sm: 6px;
+    --transition: 0.2s ease;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ===================== HEADER ===================== */
+.app-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    color: white;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo i {
+    font-size: 1.8rem;
+    color: var(--accent);
+}
+
+.logo h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.pro-badge {
+    font-size: 0.6rem;
+    font-weight: 700;
+    background: var(--accent);
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 4px;
+    vertical-align: super;
+    letter-spacing: 0.05em;
+}
+
+.tagline {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+.btn-primary:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-ghost {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+.btn-ghost:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.btn-sm {
+    padding: 5px 12px;
+    font-size: 0.8rem;
+}
+
+.btn-lg {
+    padding: 12px 32px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* ===================== MAIN LAYOUT ===================== */
+.app-main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+/* ===================== PANELS ===================== */
+.input-panel,
+.chart-panel,
+.table-panel,
+.notes-panel {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--secondary);
+}
+
+.panel-header h2 i {
+    color: var(--primary);
+    font-size: 0.95rem;
+}
+
+.panel-body {
+    padding: 24px;
+}
+
+.collapse-btn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all var(--transition);
+}
+.collapse-btn:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.input-panel.collapsed .panel-body {
+    display: none;
+}
+.input-panel.collapsed .collapse-btn i {
+    transform: rotate(180deg);
+}
+
+/* ===================== PARAMETER GROUPS ===================== */
+.param-group {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+.param-group:last-of-type {
+    border-bottom: none;
+    margin-bottom: 16px;
+    padding-bottom: 0;
+}
+
+.param-group h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.param-group h3 i {
+    color: var(--primary);
+    width: 18px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.param-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 12px;
+}
+.param-grid:last-child {
+    margin-bottom: 0;
+}
+
+.param-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.param-field label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.param-field .unit {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.param-field input,
+.param-field select {
+    padding: 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text);
+    background: white;
+    transition: all var(--transition);
+    width: 100%;
+}
+
+.param-field input:focus,
+.param-field select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.param-field input:hover,
+.param-field select:hover {
+    border-color: #cbd5e1;
+}
+
+.param-field small {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.param-field select {
+    font-family: 'Inter', sans-serif;
+}
+
+/* ===================== TOGGLE / CHECKBOX ===================== */
+.checkbox-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+    user-select: none;
+}
+
+.toggle-label input[type="checkbox"] {
+    display: none;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    background: #cbd5e1;
+    border-radius: 11px;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+}
+
+.toggle-switch::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.toggle-label input:checked + .toggle-switch {
+    background: var(--primary);
+}
+
+.toggle-label input:checked + .toggle-switch::after {
+    transform: translateX(18px);
+}
+
+/* ===================== ACTION BAR ===================== */
+.action-bar {
+    display: flex;
+    justify-content: center;
+    padding-top: 16px;
+}
+
+.action-bar .btn {
+    min-width: 260px;
+    justify-content: center;
+}
+
+/* ===================== SUMMARY CARDS ===================== */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 1.5rem;
+}
+
+.summary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition);
+}
+
+.summary-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.card-icon.blue { background: #dbeafe; color: #2563eb; }
+.card-icon.green { background: #d1fae5; color: #059669; }
+.card-icon.orange { background: #ffedd5; color: #ea580c; }
+.card-icon.purple { background: #ede9fe; color: #7c3aed; }
+.card-icon.red { background: #fee2e2; color: #dc2626; }
+.card-icon.teal { background: #ccfbf1; color: #0d9488; }
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-value {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--secondary);
+    line-height: 1.2;
+}
+
+.card-label {
+    font-size: 0.72rem;
+    color: var(--text-light);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* ===================== CHART ===================== */
+.chart-controls {
+    display: flex;
+    gap: 4px;
+    background: var(--border);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+}
+
+.chart-controls .btn {
+    border-radius: 4px;
+    color: var(--text-light);
+    background: transparent;
+    border: none;
+    padding: 4px 14px;
+}
+
+.chart-controls .btn.active {
+    background: white;
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.chart-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.profile-legend {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--text-light);
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.dot.bore-path { background: #2563eb; }
+.dot.ground-line { background: #65a30d; }
+.dot.obstacle-fill { background: rgba(239, 68, 68, 0.3); border: 1px solid #ef4444; }
+.dot.depth-line { background: #f59e0b; }
+
+/* ===================== TABLE ===================== */
+.table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    min-width: 900px;
+}
+
+.data-table thead {
+    background: #f1f5f9;
+    position: sticky;
+    top: 0;
+}
+
+.data-table th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-light);
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.data-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text);
+}
+
+.data-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.data-table tbody tr.zone-entry { border-left: 3px solid #2563eb; }
+.data-table tbody tr.zone-descend { border-left: 3px solid #f59e0b; }
+.data-table tbody tr.zone-level { border-left: 3px solid #10b981; }
+.data-table tbody tr.zone-ascend { border-left: 3px solid #8b5cf6; }
+.data-table tbody tr.zone-exit { border-left: 3px solid #ec4899; }
+
+.zone-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.02em;
+}
+
+.zone-badge.entry { background: #dbeafe; color: #1d4ed8; }
+.zone-badge.descend { background: #fef3c7; color: #b45309; }
+.zone-badge.level { background: #d1fae5; color: #047857; }
+.zone-badge.ascend { background: #ede9fe; color: #6d28d9; }
+.zone-badge.exit { background: #fce7f3; color: #be185d; }
+
+/* ===================== NOTES ===================== */
+.note-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.note-item.info {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+}
+
+.note-item.warning {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+}
+
+.note-item.success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.note-item.error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+.note-item i {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+/* ===================== FOOTER ===================== */
+.app-footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+    .app-header {
+        padding: 0 1rem;
+    }
+
+    .header-inner {
+        height: 56px;
+    }
+
+    .logo h1 {
+        font-size: 1rem;
+    }
+
+    .tagline {
+        display: none;
+    }
+
+    .app-main {
+        padding: 1rem;
+    }
+
+    .panel-body {
+        padding: 16px;
+    }
+
+    .param-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chart-container {
+        height: 280px;
+    }
+
+    .header-actions .btn span {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===================== PRINT ===================== */
+@media print {
+    .app-header, .action-bar, .header-actions,
+    .collapse-btn, .chart-controls, .table-actions {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .app-main {
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .input-panel .panel-body { display: none; }
+
+    .input-panel,
+    .chart-panel,
+    .table-panel,
+    .notes-panel,
+    .summary-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+
+    .data-table {
+        font-size: 0.72rem;
+    }
+
+    .data-table th, .data-table td {
+        padding: 4px 8px;
+    }
+}
+
+/* ===================== ANIMATIONS ===================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.results-section {
+    animation: fadeIn 0.4s ease;
+}
+
+.loading-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="logo">
+                <i class="fas fa-drafting-compass"></i>
+                <div>
+                    <h1>HDD Bore Planner <span class="pro-badge">PRO</span></h1>
+                    <p class="tagline">Horizontal Directional Drilling Design Tool</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-ghost" onclick="resetAll()" title="Reset All"><i class="fas fa-redo-alt"></i> <span>Reset</span></button>
+                <button class="btn btn-ghost" onclick="exportPDF()" title="Print Report"><i class="fas fa-print"></i> <span>Print</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- Input Panel -->
+        <section class="input-panel" id="inputPanel">
+            <div class="panel-header">
+                <h2><i class="fas fa-sliders-h"></i> Bore Parameters</h2>
+                <button class="collapse-btn" onclick="togglePanel('inputPanel')">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+            </div>
+            <div class="panel-body">
+                <!-- Drill Rod Settings -->
+                <div class="param-group">
+                    <h3><i class="fas fa-grip-lines"></i> Drill Rod</h3>
+                    <div class="param-grid">
+                        <div class="param-field">
+                            <label for="rodLength">Rod Length <span class="unit">(m)</span></label>
+                            <input type="number" id="rodLength" value="3" min="1" max="20" step="0.1">
+                            <small>Standard: 3m, 4.5m, 6m</small>
+                        </div>
+                        <div class="param-field">
+                            <label for="rodDiameter">Rod Diameter <span class="unit">(mm)</span></label>
+                            <input type="number" id="rodDiameter" value="60" min="30" max="200" step="1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Obstacle / Crossing -->
+                <div class="param-group">
+                    <h3><i class="fas fa-road"></i> Obstacle / Crossing</h3>
+                    <div class="param-grid">
+                        <div class="param-field">
+                            <label for="obstacleType">Obstacle Type</label>
+                            <select id="obstacleType">
+                                <option value="road">Road / Highway</option>
+                                <option value="river">River / Waterway</option>
+                                <option value="railway">Railway</option>
+                                <option value="pipeline">Existing Pipeline</option>
+                                <option value="building">Building / Structure</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                        <div class="param-field">
+                            <label for="obstacleWidth">Obstacle Width <span class="unit">(m)</span></label>
+                            <input type="number" id="obstacleWidth" value="20" min="1" max="2000" step="0.5">
+                            <small>Width of the obstacle to cross</small>
+                        </div>
+                    </div>
+                    <div class="param-grid">
+                        <div class="param-field">
+                            <label for="obstacleDepth">Obstacle Depth <span class="unit">(m)</span></label>
+                            <input type="number" id="obstacleDepth" value="2" min="-20" max="20" step="0.1">
+                            <small>+ below ground (river bed) / − above ground (bridge)</small>
+                        </div>
+                        <div class="param-field">
+                            <label for="minDepthUnder">Min. Cover Under Obstacle <span class="unit">(m)</span></label>
+                            <input type="number" id="minDepthUnder" value="3" min="0.5" max="50" step="0.1">
+                            <small>Minimum clearance below obstacle base</small>
+                        </div>
+                    </div>
+                    <div class="param-grid">
+                        <div class="param-field checkbox-field">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="autoCenter" checked onchange="toggleAutoCenter()">
+                                <span class="toggle-switch"></span>
+                                <span>Auto-Center Obstacle</span>
+                            </label>
+                            <small>Center obstacle between entry and exit points</small>
+                        </div>
+                        <div class="param-field" id="obstacleOffsetField" style="display: none;">
+                            <label for="obstacleOffset">Obstacle Offset from Entry <span class="unit">(m)</span></label>
+                            <input type="number" id="obstacleOffset" value="10" min="0" max="2000" step="0.5">
+                            <small>Distance from entry point to obstacle start</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Entry / Exit -->
+                <div class="param-group">
+                    <h3><i class="fas fa-location-arrow"></i> Entry & Exit</h3>
+                    <div class="param-grid">
+                        <div class="param-field">
+                            <label for="entryAngle">Max Entry Angle <span class="unit">(°)</span></label>
+                            <input type="number" id="entryAngle" value="12" min="2" max="30" step="0.5">
+                            <small>Typical: 8°–20°</small>
+                        </div>
+                        <div class="param-field">
+                            <label for="exitAngle">Max Exit Angle <span class="unit">(°)</span></label>
+                            <input type="number" id="exitAngle" value="10" min="2" max="30" step="0.5">
+                            <small>Typical: 5°–15°</small>
+                        </div>
+                    </div>
+                    <div class="param-grid">
+                        <div class="param-field">
+                            <label for="entryOffset">Entry Offset from Obstacle <span class="unit">(m)</span></label>
+                            <input type="number" id="entryOffset" value="10" min="1" max="200" step="0.5">
+                            <small>Horizontal distance from obstacle edge</small>
+                        </div>
+                        <div class="param-field">
+                            <label for="exitOffset">Exit Offset from Obstacle <span class="unit">(m)</span></label>
+                            <input type="number" id="exitOffset" value="10" min="1" max="200" step="0.5">
+                            <small>Horizontal distance from obstacle edge</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drill Capabilities -->
+                <div class="param-group">
+                    <h3><i class="fas fa-cogs"></i> Drill Capabilities</h3>
+                    <div class="param-grid">
+                        <div class="param-field">
+                            <label for="maxPitchChange">Max Pitch Change per Rod <span class="unit">(%)</span></label>
+                            <input type="number" id="maxPitchChange" value="3" min="0.5" max="10" step="0.25">
+                            <small>Maximum steering rate</small>
+                        </div>
+                        <div class="param-field">
+                            <label for="bendRadius">Min. Bend Radius <span class="unit">(m)</span></label>
+                            <input type="number" id="bendRadius" value="40" min="10" max="500" step="1">
+                            <small>Minimum curvature radius</small>
+                        </div>
+                    </div>
+                    <div class="param-grid">
+                        <div class="param-field">
+                            <label for="productDiameter">Product Pipe Diameter <span class="unit">(mm)</span></label>
+                            <input type="number" id="productDiameter" value="110" min="20" max="1500" step="1">
+                        </div>
+                        <div class="param-field">
+                            <label for="soilType">Soil Condition</label>
+                            <select id="soilType">
+                                <option value="clay">Clay</option>
+                                <option value="sand" selected>Sand / Gravel</option>
+                                <option value="rock">Soft Rock</option>
+                                <option value="hardrock">Hard Rock</option>
+                                <option value="mixed">Mixed / Variable</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Surface Elevation -->
+                <div class="param-group">
+                    <h3><i class="fas fa-mountain"></i> Elevation</h3>
+                    <div class="param-grid">
+                        <div class="param-field">
+                            <label for="entryElevation">Entry Ground Elevation <span class="unit">(m)</span></label>
+                            <input type="number" id="entryElevation" value="0" min="-50" max="100" step="0.1">
+                        </div>
+                        <div class="param-field">
+                            <label for="exitElevation">Exit Ground Elevation <span class="unit">(m)</span></label>
+                            <input type="number" id="exitElevation" value="0" min="-50" max="100" step="0.1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculate Button -->
+                <div class="action-bar">
+                    <button class="btn btn-primary btn-lg" onclick="calculateBore()">
+                        <i class="fas fa-calculator"></i> Design Bore Plan
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <!-- Summary Cards -->
+            <div class="summary-cards" id="summaryCards">
+                <div class="summary-card">
+                    <div class="card-icon blue"><i class="fas fa-ruler-horizontal"></i></div>
+                    <div class="card-info">
+                        <span class="card-value" id="totalLength">—</span>
+                        <span class="card-label">Total Bore Length (m)</span>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="card-icon green"><i class="fas fa-arrows-alt-h"></i></div>
+                    <div class="card-info">
+                        <span class="card-value" id="horizontalSpan">—</span>
+                        <span class="card-label">Horizontal Span (m)</span>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="card-icon orange"><i class="fas fa-arrow-down"></i></div>
+                    <div class="card-info">
+                        <span class="card-value" id="maxDepth">—</span>
+                        <span class="card-label">Max Depth (m)</span>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="card-icon purple"><i class="fas fa-grip-lines"></i></div>
+                    <div class="card-info">
+                        <span class="card-value" id="totalRods">—</span>
+                        <span class="card-label">Total Rods</span>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="card-icon red"><i class="fas fa-shield-alt"></i></div>
+                    <div class="card-info">
+                        <span class="card-value" id="minCover">—</span>
+                        <span class="card-label">Min Cover Under Obstacle (m)</span>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="card-icon teal"><i class="fas fa-angle-double-down"></i></div>
+                    <div class="card-info">
+                        <span class="card-value" id="entryAngleResult">—</span>
+                        <span class="card-label">Entry / Exit Angle (°)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bore Profile Chart -->
+            <div class="chart-panel" id="chartPanel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-chart-area"></i> Bore Profile</h2>
+                    <div class="chart-controls">
+                        <button class="btn btn-sm btn-ghost active" onclick="setChartView('profile')" id="btnProfile">Profile</button>
+                        <button class="btn btn-sm btn-ghost" onclick="setChartView('pitch')" id="btnPitch">Pitch Chart</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="chart-container">
+                        <canvas id="boreProfileCanvas"></canvas>
+                    </div>
+                    <div class="profile-legend">
+                        <span class="legend-item"><span class="dot bore-path"></span> Bore Path</span>
+                        <span class="legend-item"><span class="dot ground-line"></span> Ground Profile</span>
+                        <span class="legend-item"><span class="dot obstacle-fill"></span> Obstacle Zone</span>
+                        <span class="legend-item"><span class="dot depth-line"></span> Min Cover Line</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rod-by-Rod Table -->
+            <div class="table-panel" id="tablePanel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-table"></i> Rod-by-Rod Data</h2>
+                    <div class="table-actions">
+                        <button class="btn btn-sm btn-ghost" onclick="exportCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="table-wrapper">
+                        <table class="data-table" id="rodTable">
+                            <thead>
+                                <tr>
+                                    <th>Rod #</th>
+                                    <th>Pitch (°)</th>
+                                    <th>Pitch (%)</th>
+                                    <th>Rod Length (m)</th>
+                                    <th>Horiz. Advance (m)</th>
+                                    <th>Vert. Change (m)</th>
+                                    <th>Cum. Horizontal (m)</th>
+                                    <th>Depth (m)</th>
+                                    <th>Cum. Bore Length (m)</th>
+                                    <th>Zone</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rodTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bore Design Notes -->
+            <div class="notes-panel" id="notesPanel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Design Notes & Warnings</h2>
+                </div>
+                <div class="panel-body">
+                    <div id="designNotes"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>HDD Bore Planner Pro — For planning purposes only. Always verify with a licensed engineer.</p>
+    </footer>
+
+    <script>
+/* ============================================
+   HDD Bore Planning Engine v3 (ES5 Compatible)
+   ============================================ */
+
+function BoreEngine(params) {
+    this.rodLength = params.rodLength;
+    this.rodDiameter = params.rodDiameter;
+    this.obstacleType = params.obstacleType;
+    this.obstacleWidth = params.obstacleWidth;
+    this.minDepthUnder = params.minDepthUnder;
+    this.obstacleDepth = params.obstacleDepth;
+    this.entryAngle = params.entryAngle;
+    this.exitAngle = params.exitAngle;
+    this.entryOffset = params.entryOffset;
+    this.exitOffset = params.exitOffset;
+    this.maxPitchChange = params.maxPitchChange;
+    this.bendRadius = params.bendRadius;
+    this.productDiameter = params.productDiameter;
+    this.soilType = params.soilType;
+    this.entryElevation = params.entryElevation;
+    this.exitElevation = params.exitElevation;
+    this.autoCenter = params.autoCenter;
+    this.obstacleOffset = params.obstacleOffset;
+}
+
+BoreEngine.prototype.degToPitch = function(deg) { return Math.tan(deg * Math.PI / 180) * 100; };
+BoreEngine.prototype.pitchToDeg = function(pitch) { return Math.atan(pitch / 100) * 180 / Math.PI; };
+
+BoreEngine.prototype.rodAdvance = function(pitchPercent) {
+    var angleRad = Math.atan(pitchPercent / 100);
+    return {
+        horiz: this.rodLength * Math.cos(angleRad),
+        vert: this.rodLength * Math.sin(angleRad)
+    };
+};
+
+BoreEngine.prototype.getEffectiveMaxPitchChange = function() {
+    var maxAngleChangeRad = this.rodLength / this.bendRadius;
+    var maxAngleChangeDeg = maxAngleChangeRad * 180 / Math.PI;
+    return Math.min(this.maxPitchChange, maxAngleChangeDeg * 1.745);
+};
+
+BoreEngine.prototype.generateTransition = function(startPitch, endPitch, deltaPitch) {
+    var pitches = [];
+    var current = startPitch;
+    var direction = endPitch > startPitch ? 1 : -1;
+    if (Math.abs(endPitch - startPitch) < 0.001) return [];
+    while (true) {
+        var next = current + direction * deltaPitch;
+        if (direction > 0 && next >= endPitch) { pitches.push(endPitch); break; }
+        else if (direction < 0 && next <= endPitch) { pitches.push(endPitch); break; }
+        else { pitches.push(next); current = next; }
+    }
+    return pitches;
+};
+
+BoreEngine.prototype.simulateRods = function(pitches) {
+    var totalHoriz = 0, totalDepth = 0;
+    var self = this;
+    pitches.forEach(function(p) {
+        var adv = self.rodAdvance(p);
+        totalHoriz += adv.horiz;
+        totalDepth += adv.vert;
+    });
+    return { totalHoriz: totalHoriz, totalDepth: totalDepth };
+};
+
+BoreEngine.prototype.buildGroundProfile = function(obstacleStart, obstacleEnd, totalHorizSpan) {
+    var depth = this.obstacleDepth;
+    var rampLen = Math.min(2, this.obstacleWidth * 0.15);
+    var endX = Math.max(totalHorizSpan * 1.1, obstacleEnd + rampLen + 1);
+
+    var elevDiff = this.entryElevation - this.exitElevation;
+    var baseY = function(x) { return (endX > 0) ? (elevDiff * x / endX) : 0; };
+
+    var points = [];
+    points.push({ x: 0, y: baseY(0) });
+
+    var rampStartX = obstacleStart - rampLen;
+    if (rampStartX > 0.1) {
+        points.push({ x: rampStartX, y: baseY(rampStartX) });
+    }
+
+    points.push({ x: obstacleStart, y: baseY(obstacleStart) + depth });
+    points.push({ x: obstacleEnd, y: baseY(obstacleEnd) + depth });
+
+    var rampEndX = obstacleEnd + rampLen;
+    if (rampEndX < endX) {
+        points.push({ x: rampEndX, y: baseY(rampEndX) });
+    }
+
+    points.push({ x: endX, y: baseY(endX) });
+
+    return points;
+};
+
+BoreEngine.prototype.getGroundY = function(groundProfile, x) {
+    for (var i = 0; i < groundProfile.length - 1; i++) {
+        var p1 = groundProfile[i], p2 = groundProfile[i + 1];
+        if (x >= p1.x && x <= p2.x) {
+            if (p2.x === p1.x) return p1.y;
+            var t = (x - p1.x) / (p2.x - p1.x);
+            return p1.y + t * (p2.y - p1.y);
+        }
+    }
+    return 0;
+};
+
+BoreEngine.prototype.design = function() {
+    var self = this;
+    var notes = [];
+    var maxDeltaPitch = this.getEffectiveMaxPitchChange();
+
+    var obstacleBase = Math.max(this.obstacleDepth, 0);
+    var targetDepth = obstacleBase + this.minDepthUnder;
+
+    var entryPitch = this.degToPitch(this.entryAngle);
+    var exitPitch = -this.degToPitch(this.exitAngle);
+    var elevDiff = this.entryElevation - this.exitElevation;
+
+    var descendPitches = this.generateTransition(entryPitch, 0, maxDeltaPitch);
+    var descendSim = this.simulateRods(descendPitches);
+
+    var ascendPitches = this.generateTransition(0, exitPitch, maxDeltaPitch);
+    var ascendSim = this.simulateRods(ascendPitches);
+
+    var depthFromEntry = targetDepth - descendSim.totalDepth;
+    var entryRodCount = 0;
+    if (depthFromEntry > 0) {
+        var advEntry = this.rodAdvance(entryPitch);
+        entryRodCount = Math.ceil(depthFromEntry / advEntry.vert);
+    }
+    var entryHoriz = entryRodCount * this.rodAdvance(entryPitch).horiz;
+    var entryPhaseHoriz = entryHoriz + descendSim.totalHoriz;
+
+    var exitSideTargetDepth = targetDepth - elevDiff;
+    var depthFromExit = exitSideTargetDepth - Math.abs(ascendSim.totalDepth);
+    var exitRodCount = 0;
+    if (depthFromExit > 0) {
+        var advExit = this.rodAdvance(exitPitch);
+        exitRodCount = Math.ceil(depthFromExit / Math.abs(advExit.vert));
+    }
+    var exitHoriz = exitRodCount * this.rodAdvance(exitPitch).horiz;
+    var exitPhaseHoriz = ascendSim.totalHoriz + exitHoriz;
+
+    var actualEntryOffset, actualExitOffset;
+
+    if (this.autoCenter) {
+        actualEntryOffset = Math.max(this.entryOffset, entryPhaseHoriz);
+        actualExitOffset = Math.max(this.exitOffset, exitPhaseHoriz);
+
+        if (actualEntryOffset > this.entryOffset) {
+            notes.push({ type: 'warning', text: 'Entry offset auto-increased from ' + this.entryOffset + 'm to ' + actualEntryOffset.toFixed(1) + 'm to fit descent before obstacle.' });
+        }
+        if (actualExitOffset > this.exitOffset) {
+            notes.push({ type: 'warning', text: 'Exit offset auto-increased from ' + this.exitOffset + 'm to ' + actualExitOffset.toFixed(1) + 'm to fit ascent after obstacle.' });
+        }
+    } else {
+        actualEntryOffset = Math.max(this.obstacleOffset, entryPhaseHoriz);
+        actualExitOffset = Math.max(this.exitOffset, exitPhaseHoriz);
+
+        if (actualEntryOffset > this.obstacleOffset) {
+            notes.push({ type: 'warning', text: 'Obstacle offset auto-increased from ' + this.obstacleOffset + 'm to ' + actualEntryOffset.toFixed(1) + 'm to fit descent.' });
+        }
+    }
+
+    var obstacleStart = actualEntryOffset;
+    var obstacleEnd = obstacleStart + this.obstacleWidth;
+    var totalHorizSpan = obstacleEnd + actualExitOffset;
+
+    var levelHoriz = totalHorizSpan - entryPhaseHoriz - exitPhaseHoriz;
+    var levelRodCount = 0;
+    if (levelHoriz > 0) {
+        levelRodCount = Math.max(0, Math.round(levelHoriz / this.rodLength));
+    }
+
+    var groundProfile = this.buildGroundProfile(obstacleStart, obstacleEnd, totalHorizSpan);
+
+    var allRods = [];
+    var currentDepth = 0, cumHoriz = 0, cumBoreLength = 0, rodNum = 0;
+
+    var addRod = function(pitch, zone) {
+        rodNum++;
+        var adv = self.rodAdvance(pitch);
+        cumHoriz += adv.horiz;
+        currentDepth += adv.vert;
+        cumBoreLength += self.rodLength;
+        var groundY = self.getGroundY(groundProfile, cumHoriz);
+        var cover = currentDepth - groundY;
+
+        allRods.push({
+            rod: rodNum,
+            pitch: Math.round(pitch * 100) / 100,
+            pitchDeg: Math.round(self.pitchToDeg(Math.abs(pitch)) * 100) / 100,
+            pitchDegSigned: pitch >= 0
+                ? Math.round(self.pitchToDeg(pitch) * 100) / 100
+                : -Math.round(self.pitchToDeg(Math.abs(pitch)) * 100) / 100,
+            rodLength: self.rodLength,
+            horizAdvance: Math.round(adv.horiz * 1000) / 1000,
+            vertChange: Math.round(adv.vert * 1000) / 1000,
+            cumHoriz: Math.round(cumHoriz * 1000) / 1000,
+            depth: Math.round(currentDepth * 1000) / 1000,
+            cumBoreLength: Math.round(cumBoreLength * 1000) / 1000,
+            groundLevel: Math.round(groundY * 1000) / 1000,
+            cover: Math.round(cover * 1000) / 1000,
+            zone: zone
+        });
+    };
+
+    var i;
+    for (i = 0; i < entryRodCount; i++) addRod(entryPitch, 'Descend');
+    descendPitches.forEach(function(p) { addRod(p, 'Descend'); });
+    for (i = 0; i < levelRodCount; i++) addRod(0, 'Level');
+    ascendPitches.forEach(function(p) { addRod(p, 'Ascend'); });
+    for (i = 0; i < exitRodCount; i++) addRod(exitPitch, 'Ascend');
+
+    var safetyCounter = 0;
+    while (currentDepth > 0.05 && safetyCounter < 100) {
+        addRod(exitPitch, 'Ascend');
+        safetyCounter++;
+    }
+
+    if (allRods.length > 0) {
+        allRods[0].zone = 'Entry';
+    }
+    if (allRods.length > 1) {
+        allRods[allRods.length - 1].zone = 'Exit';
+    }
+
+    // ES5-safe max/min (no spread operator)
+    var depthArr = allRods.map(function(r) { return r.depth; });
+    var maxDepthVal = Math.max.apply(null, depthArr);
+
+    var obstacleRods = allRods.filter(function(r) {
+        return r.cumHoriz >= obstacleStart && r.cumHoriz <= obstacleEnd;
+    });
+    var actualMinCover = Infinity;
+    if (obstacleRods.length > 0) {
+        var coverArr = obstacleRods.map(function(r) { return r.cover; });
+        actualMinCover = Math.min.apply(null, coverArr);
+    } else {
+        actualMinCover = targetDepth - obstacleBase;
+    }
+    if (actualMinCover === Infinity) actualMinCover = 0;
+
+    var profile = [{ x: 0, y: 0, rod: 0 }];
+    allRods.forEach(function(r) { profile.push({ x: r.cumHoriz, y: r.depth, rod: r.rod }); });
+
+    if (actualMinCover >= this.minDepthUnder) {
+        notes.push({ type: 'success', text: 'Min cover under obstacle: ' + actualMinCover.toFixed(2) + 'm \u2265 required ' + this.minDepthUnder + 'm \u2713' });
+    } else {
+        notes.push({ type: 'error', text: 'Cover under obstacle: ' + actualMinCover.toFixed(2) + 'm < required ' + this.minDepthUnder + 'm! Increase angles or offsets.' });
+    }
+
+    if (this.obstacleDepth > 0) {
+        notes.push({ type: 'info', text: 'Obstacle: ' + this.obstacleDepth.toFixed(1) + 'm below ground (river bed/trench). Target bore depth: ' + targetDepth.toFixed(1) + 'm.' });
+    } else if (this.obstacleDepth < 0) {
+        notes.push({ type: 'info', text: 'Obstacle: ' + Math.abs(this.obstacleDepth).toFixed(1) + 'm above ground (bridge/overpass). Target bore depth: ' + targetDepth.toFixed(1) + 'm.' });
+    } else {
+        notes.push({ type: 'info', text: 'Obstacle at ground level. Target bore depth: ' + targetDepth.toFixed(1) + 'm.' });
+    }
+
+    notes.push({ type: 'info', text: 'Pitch change: ' + maxDeltaPitch.toFixed(2) + '%/rod (bend radius: ' + this.bendRadius + 'm)' });
+    notes.push({ type: 'info', text: 'Entry: ' + entryPitch.toFixed(1) + '% (' + this.entryAngle + '\u00B0) \u2192 Level 0% \u2192 Exit: ' + Math.abs(exitPitch).toFixed(1) + '% (' + this.exitAngle + '\u00B0)' });
+    notes.push({ type: 'info', text: 'Product: \u00D8' + this.productDiameter + 'mm | Rod: \u00D8' + this.rodDiameter + 'mm \u00D7 ' + this.rodLength + 'm | Soil: ' + this.soilType });
+
+    if (levelRodCount > 0) {
+        notes.push({ type: 'success', text: 'Straight/level section: ' + levelRodCount + ' rod(s) = ' + (levelRodCount * this.rodLength).toFixed(1) + 'm at 0% pitch.' });
+    }
+    if (this.entryElevation !== this.exitElevation) {
+        notes.push({ type: 'info', text: 'Elevation diff: ' + elevDiff.toFixed(2) + 'm' });
+    }
+
+    var summary = {
+        totalBoreLength: cumBoreLength,
+        horizontalSpan: cumHoriz,
+        maxDepth: maxDepthVal,
+        totalRods: rodNum,
+        minCover: actualMinCover,
+        entryAngleActual: this.entryAngle,
+        exitAngleActual: this.exitAngle,
+        targetDepth: targetDepth,
+        obstacleStart: obstacleStart,
+        obstacleEnd: obstacleEnd,
+        obstacleDepth: this.obstacleDepth,
+        entryElevation: this.entryElevation,
+        exitElevation: this.exitElevation,
+        levelRodCount: levelRodCount,
+        actualEntryOffset: actualEntryOffset,
+        actualExitOffset: actualExitOffset
+    };
+
+    return { summary: summary, rods: allRods, profile: profile, groundProfile: groundProfile, notes: notes };
+};
+
+window.BoreEngine = BoreEngine;
+    </script>
+
+    <script>
+/* ============================================
+   HDD Bore Profile Chart Renderer
+   ============================================ */
+
+class BoreChartRenderer {
+    constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d');
+        this.data = null;
+        this.viewMode = 'profile';
+        this.padding = { top: 40, right: 40, bottom: 50, left: 65 };
+        this.width = 0;
+        this.height = 0;
+        this._retryTimer = null;
+
+        if (typeof ResizeObserver !== 'undefined') {
+            this._resizeObserver = new ResizeObserver(() => {
+                if (this.data && this._measure()) this.render();
+            });
+            var parent = this.canvas.parentElement;
+            if (parent) this._resizeObserver.observe(parent);
+        }
+
+        window.addEventListener('resize', () => {
+            if (this.data && this._measure()) this.render();
+        });
+    }
+
+    _measure() {
+        var parent = this.canvas.parentElement;
+        if (!parent) return false;
+
+        var rect = parent.getBoundingClientRect();
+        var w = Math.floor(rect.width);
+        var h = Math.floor(rect.height);
+
+        if (w <= 0) w = parent.clientWidth || parent.offsetWidth || 0;
+        if (h <= 0) h = parent.clientHeight || parent.offsetHeight || 0;
+
+        if (w <= 0 || h <= 0) return false;
+
+        this.width = w;
+        this.height = h;
+
+        var dpr = window.devicePixelRatio || 1;
+        this.canvas.width = w * dpr;
+        this.canvas.height = h * dpr;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        return true;
+    }
+
+    setupHiDPI() { this._measure(); }
+
+    setData(result) {
+        this.data = result;
+        if (this._retryTimer) { clearTimeout(this._retryTimer); this._retryTimer = null; }
+        this._attemptRender(0);
+    }
+
+    _attemptRender(attempt) {
+        var maxAttempts = 6;
+        var delays = [0, 16, 50, 100, 200, 500];
+        var self = this;
+
+        if (this._measure()) { this.render(); return; }
+
+        if (attempt < maxAttempts) {
+            var delay = delays[attempt] || 500;
+            this._retryTimer = setTimeout(function() {
+                self._attemptRender(attempt + 1);
+            }, delay);
+        } else {
+            this.width = 800;
+            this.height = 400;
+            var dpr = window.devicePixelRatio || 1;
+            this.canvas.width = 800 * dpr;
+            this.canvas.height = 400 * dpr;
+            this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            this.render();
+        }
+    }
+
+    setView(mode) {
+        this.viewMode = mode;
+        if (this.data) { this._measure(); this.render(); }
+    }
+
+    render() {
+        if (!this.data) return;
+        if (this.width <= 0 || this.height <= 0) return;
+        if (this.viewMode === 'profile') this.renderProfile();
+        else this.renderPitchChart();
+    }
+
+    renderProfile() {
+        var ctx = this.ctx;
+        var profile = this.data.profile;
+        var summary = this.data.summary;
+        var rods = this.data.rods;
+        var groundProfile = this.data.groundProfile;
+        var p = this.padding;
+
+        ctx.clearRect(0, 0, this.width, this.height);
+
+        if (!profile || profile.length < 2 || !groundProfile || groundProfile.length < 2) return;
+
+        var allXValues = profile.map(function(pt){return pt.x}).concat(groundProfile.map(function(gp){return gp.x}));
+        var allYValues = profile.map(function(pt){return pt.y}).concat(groundProfile.map(function(gp){return gp.y}));
+
+        var xMin = 0;
+        var xMax = Math.max.apply(null, allXValues) * 1.02 || 1;
+
+        var yMinData = Math.min.apply(null, [0].concat(allYValues));
+        var yMaxData = Math.max.apply(null, [0].concat(allYValues));
+        var yRange = yMaxData - yMinData || 1;
+        var yMin = yMinData - yRange * 0.08;
+        var yMax = yMaxData + yRange * 0.15;
+
+        var plotW = this.width - p.left - p.right;
+        var plotH = this.height - p.top - p.bottom;
+        var W = this.width;
+        var H = this.height;
+
+        if (plotW <= 0 || plotH <= 0) return;
+
+        var scaleX = function(val) { return p.left + (val - xMin) / (xMax - xMin) * plotW; };
+        var scaleY = function(val) { return p.top + (val - yMin) / (yMax - yMin) * plotH; };
+
+        // Grid
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 0.5;
+        ctx.font = '11px Inter, sans-serif';
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        var ySteps = this.niceSteps(yMin, yMax, 6);
+        ySteps.forEach(function(val) {
+            var y = scaleY(val);
+            ctx.beginPath(); ctx.moveTo(p.left, y); ctx.lineTo(W - p.right, y); ctx.stroke();
+            ctx.fillText(val.toFixed(1) + 'm', p.left - 8, y);
+        });
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        var xSteps = this.niceSteps(xMin, xMax, 8);
+        xSteps.forEach(function(val) {
+            var x = scaleX(val);
+            ctx.beginPath(); ctx.moveTo(x, p.top); ctx.lineTo(x, H - p.bottom); ctx.stroke();
+            ctx.fillText(val.toFixed(0) + 'm', x, H - p.bottom + 6);
+        });
+
+        // Axis Labels
+        ctx.fillStyle = '#64748b';
+        ctx.font = '12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Horizontal Distance (m)', W / 2, H - 8);
+
+        ctx.save();
+        ctx.translate(14, H / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText('Depth (m)', 0, 0);
+        ctx.restore();
+
+        // Ground Profile fill
+        ctx.beginPath();
+        ctx.moveTo(scaleX(groundProfile[0].x), scaleY(yMin));
+        groundProfile.forEach(function(gp) { ctx.lineTo(scaleX(gp.x), scaleY(gp.y)); });
+        ctx.lineTo(scaleX(groundProfile[groundProfile.length - 1].x), scaleY(yMin));
+        ctx.closePath();
+
+        var groundGrad = ctx.createLinearGradient(0, scaleY(yMin), 0, scaleY(0));
+        groundGrad.addColorStop(0, 'rgba(101,163,13,0.06)');
+        groundGrad.addColorStop(1, 'rgba(101,163,13,0.02)');
+        ctx.fillStyle = groundGrad;
+        ctx.fill();
+
+        // Ground line
+        ctx.strokeStyle = '#65a30d';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        groundProfile.forEach(function(gp, i) {
+            var sx = scaleX(gp.x), sy = scaleY(gp.y);
+            if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        });
+        ctx.stroke();
+
+        // Obstacle Zone Highlight
+        var obsX1 = scaleX(summary.obstacleStart);
+        var obsX2 = scaleX(summary.obstacleEnd);
+        var obsDepth = summary.obstacleDepth;
+
+        if (obsDepth > 0) {
+            var obsY0 = scaleY(0), obsYD = scaleY(obsDepth);
+            ctx.fillStyle = 'rgba(59, 130, 246, 0.10)';
+            ctx.fillRect(obsX1, obsY0, obsX2 - obsX1, obsYD - obsY0);
+            ctx.strokeStyle = 'rgba(59, 130, 246, 0.4)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 4]);
+            ctx.strokeRect(obsX1, obsY0, obsX2 - obsX1, obsYD - obsY0);
+            ctx.setLineDash([]);
+        } else if (obsDepth < 0) {
+            var obsY0b = scaleY(0), obsYU = scaleY(obsDepth);
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.10)';
+            ctx.fillRect(obsX1, obsYU, obsX2 - obsX1, obsY0b - obsYU);
+            ctx.strokeStyle = 'rgba(239, 68, 68, 0.4)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 4]);
+            ctx.strokeRect(obsX1, obsYU, obsX2 - obsX1, obsY0b - obsYU);
+            ctx.setLineDash([]);
+        } else {
+            ctx.strokeStyle = 'rgba(239, 68, 68, 0.4)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(obsX1, scaleY(yMin)); ctx.lineTo(obsX1, scaleY(yMax));
+            ctx.moveTo(obsX2, scaleY(yMin)); ctx.lineTo(obsX2, scaleY(yMax));
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+
+        // Obstacle label
+        ctx.fillStyle = obsDepth >= 0 ? '#2563eb' : '#dc2626';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        var labelY = obsDepth !== 0 ? scaleY(obsDepth / 2) : scaleY(0) - 14;
+        ctx.fillText(this.getObstacleLabel(), (obsX1 + obsX2) / 2, labelY);
+
+        if (obsDepth !== 0) {
+            ctx.font = '10px JetBrains Mono, monospace';
+            ctx.fillStyle = '#64748b';
+            var depthLabel = obsDepth > 0 ? obsDepth.toFixed(1) + 'm deep' : Math.abs(obsDepth).toFixed(1) + 'm above';
+            ctx.fillText(depthLabel, (obsX1 + obsX2) / 2, labelY + 14);
+        }
+
+        // Min Cover Line
+        var obstacleBase = Math.max(obsDepth, 0);
+        var coverLineY = obstacleBase + summary.minCover;
+        var coverScreenY = scaleY(coverLineY);
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(obsX1, coverScreenY); ctx.lineTo(obsX2, coverScreenY); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.font = '9px Inter, sans-serif';
+        ctx.fillStyle = '#d97706';
+        ctx.textAlign = 'left';
+        ctx.fillText('Min cover: ' + summary.minCover.toFixed(1) + 'm', obsX2 + 4, coverScreenY + 3);
+
+        // Bore Path
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 3;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        profile.forEach(function(pt, i) {
+            var sx = scaleX(pt.x), sy = scaleY(pt.y);
+            if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        });
+        ctx.stroke();
+
+        // Rod Points
+        profile.forEach(function(pt, i) {
+            if (i === 0) return;
+            ctx.fillStyle = '#2563eb';
+            ctx.beginPath();
+            ctx.arc(scaleX(pt.x), scaleY(pt.y), 3, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        // Entry / Exit markers
+        this.drawMarker(ctx, scaleX(profile[0].x), scaleY(profile[0].y), '#2563eb', 'ENTRY');
+        var exitPt = profile[profile.length - 1];
+        this.drawMarker(ctx, scaleX(exitPt.x), scaleY(exitPt.y), '#8b5cf6', 'EXIT');
+
+        // Deepest point
+        var deepestRod = rods.reduce(function(max, r) { return r.depth > max.depth ? r : max; }, rods[0]);
+        var deepPt = profile.find(function(pp) { return pp.rod === deepestRod.rod; });
+        if (deepPt) {
+            var dx = scaleX(deepPt.x), dy = scaleY(deepPt.y);
+            ctx.fillStyle = '#ea580c';
+            ctx.beginPath(); ctx.arc(dx, dy, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.font = 'bold 10px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Max: ' + deepestRod.depth.toFixed(2) + 'm', dx, dy + 16);
+        }
+
+        // Title
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 13px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Bore Profile \u2014 Cross Section', p.left, p.top - 14);
+    }
+
+    renderPitchChart() {
+        var ctx = this.ctx;
+        var rods = this.data.rods;
+        var p = this.padding;
+        var W = this.width;
+        var H = this.height;
+
+        ctx.clearRect(0, 0, W, H);
+        if (!rods || rods.length === 0) return;
+
+        var plotW = W - p.left - p.right;
+        var plotH = H - p.top - p.bottom;
+        if (plotW <= 0 || plotH <= 0) return;
+
+        var pitchValues = rods.map(function(r){return r.pitch});
+        var xMax = rods.length + 1;
+        var yMinVal = Math.min.apply(null, [0].concat(pitchValues));
+        var yMaxVal = Math.max.apply(null, [0].concat(pitchValues));
+        var yPad = (yMaxVal - yMinVal) * 0.15 || 1;
+        var yMin = yMinVal - yPad;
+        var yMax = yMaxVal + yPad;
+
+        var scaleX = function(val) { return p.left + (val / xMax) * plotW; };
+        var scaleY = function(val) { return p.top + plotH - ((val - yMin) / (yMax - yMin)) * plotH; };
+
+        // Grid
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 0.5;
+        ctx.font = '11px Inter, sans-serif';
+        ctx.fillStyle = '#94a3b8';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        this.niceSteps(yMin, yMax, 8).forEach(function(val) {
+            var y = scaleY(val);
+            ctx.beginPath(); ctx.moveTo(p.left, y); ctx.lineTo(W - p.right, y); ctx.stroke();
+            ctx.fillText(val.toFixed(1) + '%', p.left - 8, y);
+        });
+
+        // Zero line
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1;
+        var zeroY = scaleY(0);
+        ctx.beginPath(); ctx.moveTo(p.left, zeroY); ctx.lineTo(W - p.right, zeroY); ctx.stroke();
+
+        // Bars
+        var barWidth = Math.max(4, (plotW / xMax) * 0.6);
+        var zoneColors = { Entry: '#2563eb', Descend: '#f59e0b', Level: '#10b981', Ascend: '#8b5cf6', Exit: '#ec4899' };
+
+        rods.forEach(function(r, i) {
+            var x = scaleX(i + 1);
+            var y = scaleY(r.pitch);
+            ctx.fillStyle = zoneColors[r.zone] || '#64748b';
+            if (r.pitch >= 0) ctx.fillRect(x - barWidth / 2, zeroY, barWidth, y - zeroY);
+            else ctx.fillRect(x - barWidth / 2, y, barWidth, zeroY - y);
+        });
+
+        // X-axis labels
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        var labelEvery = Math.max(1, Math.floor(rods.length / 20));
+        rods.forEach(function(r, i) {
+            if ((i + 1) % labelEvery === 0 || i === 0 || i === rods.length - 1) {
+                ctx.fillText(r.rod, scaleX(i + 1), H - p.bottom + 6);
+            }
+        });
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Rod Number', W / 2, H - 8);
+
+        ctx.save();
+        ctx.translate(14, H / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText('Pitch (%)', 0, 0);
+        ctx.restore();
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 13px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('Rod Pitch Chart \u2014 Pitch % per Rod', p.left, p.top - 14);
+    }
+
+    drawMarker(ctx, x, y, color, label) {
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'white';
+        ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = color;
+        ctx.font = 'bold 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, x, y - 12);
+    }
+
+    getObstacleLabel() {
+        var typeEl = document.getElementById('obstacleType');
+        if (typeEl) return typeEl.options[typeEl.selectedIndex].text;
+        return 'Obstacle';
+    }
+
+    niceSteps(min, max, targetCount) {
+        var range = max - min;
+        if (range === 0) return [min];
+        var rough = range / targetCount;
+        var mag = Math.pow(10, Math.floor(Math.log10(rough)));
+        var res = rough / mag;
+        var nice;
+        if (res <= 1.5) nice = 1;
+        else if (res <= 3) nice = 2;
+        else if (res <= 7) nice = 5;
+        else nice = 10;
+        var step = nice * mag;
+        var steps = [];
+        var val = Math.ceil(min / step) * step;
+        while (val <= max) {
+            steps.push(Math.round(val * 1000) / 1000);
+            val += step;
+        }
+        return steps;
+    }
+}
+
+window.BoreChartRenderer = BoreChartRenderer;
+    </script>
+
+    <script>
+/* ============================================
+   HDD Bore Planner Pro — Main Application
+   ============================================ */
+
+var chartRenderer = null;
+var currentResult = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    chartRenderer = new BoreChartRenderer('boreProfileCanvas');
+
+    document.querySelectorAll('.param-field input[type="number"], .param-field select').forEach(function(el) {
+        el.addEventListener('change', validateInput);
+    });
+
+    toggleAutoCenter();
+});
+
+function toggleAutoCenter() {
+    var checked = document.getElementById('autoCenter').checked;
+    var offsetField = document.getElementById('obstacleOffsetField');
+    if (checked) {
+        offsetField.style.display = 'none';
+    } else {
+        offsetField.style.display = '';
+    }
+}
+
+function getParams() {
+    var autoCenter = document.getElementById('autoCenter').checked;
+    return {
+        rodLength: parseFloat(document.getElementById('rodLength').value) || 3,
+        rodDiameter: parseFloat(document.getElementById('rodDiameter').value) || 60,
+        obstacleType: document.getElementById('obstacleType').value,
+        obstacleWidth: parseFloat(document.getElementById('obstacleWidth').value) || 20,
+        minDepthUnder: parseFloat(document.getElementById('minDepthUnder').value) || 3,
+        obstacleDepth: parseFloat(document.getElementById('obstacleDepth').value),
+        entryAngle: parseFloat(document.getElementById('entryAngle').value) || 12,
+        exitAngle: parseFloat(document.getElementById('exitAngle').value) || 10,
+        entryOffset: parseFloat(document.getElementById('entryOffset').value) || 10,
+        exitOffset: parseFloat(document.getElementById('exitOffset').value) || 10,
+        maxPitchChange: parseFloat(document.getElementById('maxPitchChange').value) || 3,
+        bendRadius: parseFloat(document.getElementById('bendRadius').value) || 40,
+        productDiameter: parseFloat(document.getElementById('productDiameter').value) || 110,
+        soilType: document.getElementById('soilType').value,
+        entryElevation: parseFloat(document.getElementById('entryElevation').value) || 0,
+        exitElevation: parseFloat(document.getElementById('exitElevation').value) || 0,
+        autoCenter: autoCenter,
+        obstacleOffset: autoCenter ? 0 : (parseFloat(document.getElementById('obstacleOffset').value) || 10)
+    };
+}
+
+function validateInput() {
+    var el = this || event.target;
+    var val = parseFloat(el.value);
+    var min = parseFloat(el.min);
+    var max = parseFloat(el.max);
+
+    if (el.type === 'number') {
+        el.style.borderColor = '';
+        if (isNaN(val) || val < min || val > max) {
+            el.style.borderColor = '#ef4444';
+        }
+    }
+}
+
+function calculateBore() {
+    var params = getParams();
+
+    if (params.obstacleWidth <= 0 || params.rodLength <= 0) {
+        alert('Please enter valid positive values for obstacle width and rod length.');
+        return;
+    }
+
+    if (params.entryAngle <= 0 || params.exitAngle <= 0) {
+        alert('Entry and exit angles must be positive.');
+        return;
+    }
+
+    if (isNaN(params.obstacleDepth)) {
+        alert('Please enter a valid obstacle depth (positive = below ground, negative = above ground).');
+        return;
+    }
+
+    var engine = new BoreEngine(params);
+    var result = engine.design();
+    currentResult = result;
+
+    displaySummary(result.summary);
+    displayRodTable(result.rods);
+    displayNotes(result.notes);
+
+    var resultsSection = document.getElementById('resultsSection');
+    resultsSection.style.display = 'block';
+
+    // Force layout reflow
+    void resultsSection.offsetHeight;
+
+    chartRenderer.setData(result);
+
+    setTimeout(function() {
+        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 150);
+}
+
+function displaySummary(summary) {
+    document.getElementById('totalLength').textContent = summary.totalBoreLength.toFixed(1);
+    document.getElementById('horizontalSpan').textContent = summary.horizontalSpan.toFixed(1);
+    document.getElementById('maxDepth').textContent = summary.maxDepth.toFixed(2);
+    document.getElementById('totalRods').textContent = summary.totalRods;
+    document.getElementById('minCover').textContent = summary.minCover.toFixed(2);
+    document.getElementById('entryAngleResult').textContent =
+        summary.entryAngleActual.toFixed(1) + ' / ' + summary.exitAngleActual.toFixed(1);
+}
+
+function displayRodTable(rods) {
+    var tbody = document.getElementById('rodTableBody');
+    tbody.innerHTML = '';
+
+    rods.forEach(function(r) {
+        var zoneClass = r.zone.toLowerCase();
+        var tr = document.createElement('tr');
+        tr.className = 'zone-' + zoneClass;
+
+        tr.innerHTML =
+            '<td><strong>' + r.rod + '</strong></td>' +
+            '<td>' + (r.pitchDegSigned >= 0 ? '+' : '') + r.pitchDegSigned.toFixed(2) + '\u00B0</td>' +
+            '<td>' + (r.pitch >= 0 ? '+' : '') + r.pitch.toFixed(2) + '</td>' +
+            '<td>' + r.rodLength.toFixed(1) + '</td>' +
+            '<td>' + r.horizAdvance.toFixed(3) + '</td>' +
+            '<td>' + (r.vertChange >= 0 ? '+' : '') + r.vertChange.toFixed(3) + '</td>' +
+            '<td>' + r.cumHoriz.toFixed(2) + '</td>' +
+            '<td>' + r.depth.toFixed(3) + '</td>' +
+            '<td>' + r.cumBoreLength.toFixed(1) + '</td>' +
+            '<td><span class="zone-badge ' + zoneClass + '">' + r.zone + '</span></td>';
+        tbody.appendChild(tr);
+    });
+}
+
+function displayNotes(notes) {
+    var container = document.getElementById('designNotes');
+    container.innerHTML = '';
+
+    var iconMap = {
+        success: 'fa-check-circle',
+        info: 'fa-info-circle',
+        warning: 'fa-exclamation-triangle',
+        error: 'fa-times-circle'
+    };
+
+    notes.forEach(function(note) {
+        var div = document.createElement('div');
+        div.className = 'note-item ' + note.type;
+        div.innerHTML = '<i class="fas ' + (iconMap[note.type] || 'fa-info-circle') + '"></i><span>' + note.text + '</span>';
+        container.appendChild(div);
+    });
+
+    var generalNotes = [
+        { type: 'info', text: 'Positive pitch = downward (drilling into ground). Negative pitch = upward (exiting ground).' },
+        { type: 'info', text: 'Obstacle depth: positive = below ground (river bed, trench). Negative = above ground (bridge, overpass).' },
+        { type: 'warning', text: 'This tool is for planning purposes only. Always verify the bore plan with a licensed engineer and perform site-specific geotechnical assessments.' }
+    ];
+
+    generalNotes.forEach(function(note) {
+        var div = document.createElement('div');
+        div.className = 'note-item ' + note.type;
+        div.innerHTML = '<i class="fas ' + iconMap[note.type] + '"></i><span>' + note.text + '</span>';
+        container.appendChild(div);
+    });
+}
+
+function setChartView(mode) {
+    document.getElementById('btnProfile').classList.toggle('active', mode === 'profile');
+    document.getElementById('btnPitch').classList.toggle('active', mode === 'pitch');
+    if (chartRenderer) chartRenderer.setView(mode);
+}
+
+function togglePanel(panelId) {
+    var panel = document.getElementById(panelId);
+    panel.classList.toggle('collapsed');
+}
+
+function exportCSV() {
+    if (!currentResult) return;
+
+    var headers = ['Rod #', 'Pitch (\u00B0)', 'Pitch (%)', 'Rod Length (m)', 'Horiz Advance (m)',
+        'Vert Change (m)', 'Cum Horizontal (m)', 'Depth (m)', 'Ground Level (m)', 'Cover (m)',
+        'Cum Bore Length (m)', 'Zone'];
+
+    var csv = headers.join(',') + '\n';
+
+    currentResult.rods.forEach(function(r) {
+        csv += [
+            r.rod, r.pitchDegSigned.toFixed(2), r.pitch.toFixed(2), r.rodLength.toFixed(1),
+            r.horizAdvance.toFixed(3), r.vertChange.toFixed(3), r.cumHoriz.toFixed(2),
+            r.depth.toFixed(3), r.groundLevel.toFixed(3), r.cover.toFixed(3),
+            r.cumBoreLength.toFixed(1), r.zone
+        ].join(',') + '\n';
+    });
+
+    csv += '\n\nBORE SUMMARY\n';
+    csv += 'Total Bore Length (m),' + currentResult.summary.totalBoreLength.toFixed(1) + '\n';
+    csv += 'Horizontal Span (m),' + currentResult.summary.horizontalSpan.toFixed(1) + '\n';
+    csv += 'Max Depth (m),' + currentResult.summary.maxDepth.toFixed(2) + '\n';
+    csv += 'Total Rods,' + currentResult.summary.totalRods + '\n';
+    csv += 'Min Cover Under Obstacle (m),' + currentResult.summary.minCover.toFixed(2) + '\n';
+    csv += 'Entry Angle (\u00B0),' + currentResult.summary.entryAngleActual.toFixed(1) + '\n';
+    csv += 'Exit Angle (\u00B0),' + currentResult.summary.exitAngleActual.toFixed(1) + '\n';
+    csv += 'Obstacle Depth (m),' + currentResult.summary.obstacleDepth + '\n';
+    csv += 'Level Rods,' + currentResult.summary.levelRodCount + '\n';
+
+    downloadFile('bore-plan.csv', csv, 'text/csv');
+}
+
+function exportPDF() {
+    if (!currentResult) { alert('Please design a bore plan first.'); return; }
+    window.print();
+}
+
+function resetAll() {
+    document.getElementById('rodLength').value = 3;
+    document.getElementById('rodDiameter').value = 60;
+    document.getElementById('obstacleType').value = 'road';
+    document.getElementById('obstacleWidth').value = 20;
+    document.getElementById('minDepthUnder').value = 3;
+    document.getElementById('obstacleDepth').value = 2;
+    document.getElementById('entryAngle').value = 12;
+    document.getElementById('exitAngle').value = 10;
+    document.getElementById('entryOffset').value = 10;
+    document.getElementById('exitOffset').value = 10;
+    document.getElementById('maxPitchChange').value = 3;
+    document.getElementById('bendRadius').value = 40;
+    document.getElementById('productDiameter').value = 110;
+    document.getElementById('soilType').value = 'sand';
+    document.getElementById('entryElevation').value = 0;
+    document.getElementById('exitElevation').value = 0;
+    document.getElementById('autoCenter').checked = true;
+    document.getElementById('obstacleOffset').value = 10;
+    toggleAutoCenter();
+
+    document.getElementById('resultsSection').style.display = 'none';
+    currentResult = null;
+
+    document.querySelectorAll('.param-field input').forEach(function(el) {
+        el.style.borderColor = '';
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function downloadFile(filename, content, type) {
+    var blob = new Blob([content], { type: type });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+    </script>
+</body>
+</html>
